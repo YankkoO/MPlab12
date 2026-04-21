@@ -1,0 +1,46 @@
+package uo.mp.lab12.marker.model.questions;
+
+import uo.mp.lab12.marker.model.Question;
+import uo.mp.util.check.ArgumentChecks;
+
+public class GapQuestion extends Question {
+
+	private String rightAnswer;
+
+	/**
+	 * 
+	 * @param weight
+	 * @param rightAnswer
+	 * @throws IllegalArgumentException if
+	 * 			* weight <= 0
+	 * 			* rightAnswer is null or blank
+	 */
+	public GapQuestion(int number, double weight, String rightAnswer) {
+		super(number, weight);
+		this.rightAnswer = rightAnswer;
+	}
+
+	/**
+	 * 
+	 * @param answer
+	 * @return
+	 * @throws IllegalArgumentException if answer is null or blank
+	 */
+	@Override
+	public double mark(String answer) {
+		ArgumentChecks.isNotNull(answer);
+		
+		return answer.equals(rightAnswer) ? getWeight() : 0.0;
+	}
+
+	public String getRightAnswer() {
+		return rightAnswer;
+	}
+
+	@Override
+	public String toString() {
+		return "GapQuestion [rightAnswer=" + rightAnswer + ", getWeight()=" + getWeight() + ", getNumber()="
+				+ getNumber() + "]";
+	}
+	
+}
